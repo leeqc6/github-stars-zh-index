@@ -451,6 +451,26 @@ const moreBody = `
 `;
 
 fs.mkdirSync(dist, { recursive: true });
+
+// Copy static files from public/ (e.g. search-console verification HTML) into dist.
+const publicDir = path.join(root, 'public');
+let publicFiles = 0;
+function copyPublic(src, dst) {
+  for (const ent of fs.readdirSync(src, { withFileTypes: true })) {
+    if (ent.name.startsWith('.')) continue;
+    const s = path.join(src, ent.name);
+    const d = path.join(dst, ent.name);
+    if (ent.isDirectory()) {
+      fs.mkdirSync(d, { recursive: true });
+      copyPublic(s, d);
+    } else if (ent.isFile()) {
+      fs.copyFileSync(s, d);
+      publicFiles++;
+    }
+  }
+}
+if (fs.existsSync(publicDir)) copyPublic(publicDir, dist);
+
 fs.writeFileSync(path.join(dist, 'index.html'), page(
   'GitHub 星标榜前十 · 中文索引',
   'GitHub 累计 Star 排行前十开源项目的中文解读、用途说明与新手上手指南。',
@@ -499,3 +519,4 @@ console.log('Built dist/index.html, dist/guide.html' + (moreGuides.length ? ', d
 console.log('Repos:', data.repos.length + (more.items || []).length, '| Guides:', allGuides.length, '| Total stars:', totalStars);
 console.log('CPS pipeline:', activeProviders.length ? 'LIVE (' + activeProviders.join(', ') + ')' : 'READY / dry-run (0 active)');
 console.log('SEO files:', hasSiteUrl ? `sitemap.xml (${urls.length} urls) + robots.txt` : 'set links.json site_url to enable sitemap/robots');
+console.log('Static files:', publicFiles ? `public/ -> dist (${publicFiles} files)` : 'public/ (empty)');
