@@ -114,6 +114,7 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
 .guide-list a span.meta{white-space:nowrap}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 0;font-size:14px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;font-size:14px}
+[hidden]{display:none!important}
 `;
 
 const sourceScript = `
@@ -128,7 +129,13 @@ const sourceScript = `
   if (sc) { try { sessionStorage.setItem('gh_sharecode', sc); } catch(e) {} }
   var sc2 = sc || (function(){ try { return sessionStorage.getItem('gh_sharecode'); } catch(e) { return null; } })();
   var eh = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var host = String(location.hostname || '');
+  var dbgParam = params.get('debug');
+  var debugOn = dbgParam === '1' || (dbgParam !== '0' && (host === 'localhost' || host === '127.0.0.1'));
+  var dbg = document.getElementById('debug-stats');
+  if (dbg) dbg.hidden = !debugOn;
   function renderClickStats(){
+    if (!debugOn) return;
     var box = document.getElementById('click-stats');
     if (!box) return;
     var arr = [];
@@ -319,10 +326,12 @@ ${moreGuides.length ? `<p><a href="rank11-20.html">继续看星标 11–20 · �
 <p>前十中有 8 个是学习资料与清单，不需要任何服务器；只有动手复刻项目或部署 OpenClaw 这类工具时才需要一台主机。下面这份指南按场景给出配置建议。</p>
 <p><a href="guide.html">阅读《新手第一次买云服务器：配置怎么选不踩坑》 &rarr;</a></p>
 ${adBox('book_box', '需要入门书或开发设备？以下是相关技术图书入口。')}
-<h2>推广位点击统计</h2>
+<section id="debug-stats" hidden>
+<h2>推广位点击统计（调试）</h2>
 <p class="meta">点击「推广 / 广告」链接时自动上报 <code>affiliate_click</code> 事件，全站汇总见应用后台统计；下表仅统计当前浏览器的测试点击。</p>
 <div id="click-stats" class="panel"><p class="meta">暂无点击记录，点击任意「推广 / 广告」链接后会在此显示。</p></div>
 <p><button id="clear-clicks" type="button">清空本机记录</button></p>
+</section>
 <footer>
   <p>Star 反映关注度，不等于代码质量或工程难度；按实际软件项目排，Linux、React 等位于第 21 名之后。</p>
   ${disclosure}
