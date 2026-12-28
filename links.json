@@ -1,0 +1,43 @@
+{
+  "note": "cloud_server 与 cloud_object 已接入阿里云云大使专属链接并启用；slot_urls 可给每个推广位单独绑定不同专属链接（留空则回退到 provider.url），构建时自动附加 utm_content=<slot> 做位级归因；tech_book 仍关闭。",
+  "site_url": "https://YOUR-SITE.pages.dev",
+  "utm": {
+    "param": "utm_source",
+    "medium": "referral",
+    "default_source": "gh-index"
+  },
+  "providers": {
+    "cloud_server": {
+      "name": "轻量应用服务器",
+      "vendor": "阿里云云大使",
+      "url": "https://www.aliyun.com/minisite/goods?userCode=vqkwcc5y",
+      "cta": "查看阿里云新手配置与优惠（推广）",
+      "enabled": true
+    },
+    "cloud_object": {
+      "name": "对象存储 OSS",
+      "vendor": "阿里云云大使",
+      "url": "https://www.aliyun.com/minisite/goods?userCode=vqkwcc5y",
+      "cta": "了解对象存储方案（推广）",
+      "enabled": true
+    },
+    "tech_book": {
+      "name": "技术书籍与开发设备",
+      "vendor": "京东联盟（需先备案推广渠道）",
+      "url": "",
+      "cta": "查看相关图书（推广）",
+      "enabled": false
+    }
+  },
+  "placements": {
+    "deploy_card": "cloud_server",
+    "guide_page": "cloud_server",
+    "resource_related": "cloud_object",
+    "book_box": "tech_book"
+  },
+  "slot_urls": {
+    "deploy_card": "",
+    "guide_page": "",
+    "resource_related": ""
+  }
+}

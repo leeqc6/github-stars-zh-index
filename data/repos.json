@@ -1,0 +1,126 @@
+{
+  "snapshot": "2026-12-28",
+  "source": "EvanLi/Github-Ranking Top-100-stars / Repocharts",
+  "repos": [
+    {
+      "rank": 1,
+      "name": "codecrafters-io/build-your-own-x",
+      "url": "https://github.com/codecrafters-io/build-your-own-x",
+      "stars": 571573,
+      "language": "Markdown",
+      "category": "learn",
+      "cn_title": "从零复刻主流技术",
+      "cn_desc": "通过亲手重写 Redis、Git、Docker、SQLite、编译器、操作系统等，真正搞懂底层原理。",
+      "audience": "想补原理、不只是调 API 的开发者",
+      "deploy_hint": true
+    },
+    {
+      "rank": 2,
+      "name": "sindresorhus/awesome",
+      "url": "https://github.com/sindresorhus/awesome",
+      "stars": 559647,
+      "language": "列表",
+      "category": "learn",
+      "cn_title": "Awesome 清单总目录",
+      "cn_desc": "各类优质资源清单的索引入口，找某个领域有哪些好工具，从这儿进最快。",
+      "audience": "需要快速摸清一个技术生态的人",
+      "deploy_hint": false
+    },
+    {
+      "rank": 3,
+      "name": "morluto/rea",
+      "url": "https://github.com/morluto/rea",
+      "stars": 512895,
+      "language": "TypeScript",
+      "category": "tool",
+      "cn_title": "让 AI 逆向分析软件",
+      "cn_desc": "以 MCP 服务与 CLI 接入 AI 代理，分析二进制、Electron/JS、.NET、APK、WASM 等，输出带证据链的结果。仅限自有授权或合法学习研究。",
+      "audience": "安全研究、竞品功能学习、逆向工程从业者",
+      "deploy_hint": true
+    },
+    {
+      "rank": 4,
+      "name": "public-apis/public-apis",
+      "url": "https://github.com/public-apis/public-apis",
+      "stars": 506694,
+      "language": "Python",
+      "category": "learn",
+      "cn_title": "免费公开 API 合集",
+      "cn_desc": "按天气、金融、新闻、地理、AI 等分类收录上千个免费 API，做小项目找数据源直接查表。",
+      "audience": "做练手项目、找接口数据的开发者",
+      "deploy_hint": false
+    },
+    {
+      "rank": 5,
+      "name": "freeCodeCamp/freeCodeCamp",
+      "url": "https://github.com/freeCodeCamp/freeCodeCamp",
+      "stars": 460640,
+      "language": "TypeScript",
+      "category": "learn",
+      "cn_title": "免费编程学习平台源码",
+      "cn_desc": "数学、编程与计算机科学的交互式课程、认证体系及完整平台代码，既能学也能读工程实现。",
+      "audience": "零基础自学者、想读大型全栈项目的人",
+      "deploy_hint": true
+    },
+    {
+      "rank": 6,
+      "name": "EbookFoundation/free-programming-books",
+      "url": "https://github.com/EbookFoundation/free-programming-books",
+      "stars": 404469,
+      "language": "Python",
+      "category": "learn",
+      "cn_title": "免费编程书籍清单",
+      "cn_desc": "按语言与主题整理可合法免费获取的电子书、讲义与在线课程，多语言维护。",
+      "audience": "找教材与系统读物的自学者",
+      "deploy_hint": false
+    },
+    {
+      "rank": 7,
+      "name": "openclaw/openclaw",
+      "url": "https://github.com/openclaw/openclaw",
+      "stars": 396939,
+      "language": "TypeScript",
+      "category": "tool",
+      "cn_title": "自托管个人 AI 助手",
+      "cn_desc": "常驻自己的电脑或服务器，接入 WhatsApp、Telegram、Slack、Discord 等 20+ 渠道，执行定时任务与自动化流程，数据与记忆留在本地。",
+      "audience": "想自建 AI 助手、做内容自动化的个人与小团队",
+      "deploy_hint": true
+    },
+    {
+      "rank": 8,
+      "name": "donnemartin/system-design-primer",
+      "url": "https://github.com/donnemartin/system-design-primer",
+      "stars": 381767,
+      "language": "Python",
+      "category": "learn",
+      "cn_title": "大规模系统设计指南",
+      "cn_desc": "讲清缓存、分片、负载均衡、消息队列等架构知识，附系统设计面试例题与 Anki 记忆卡。",
+      "audience": "后端、架构师、准备系统设计面试的人",
+      "deploy_hint": false
+    },
+    {
+      "rank": 9,
+      "name": "nilbuild/developer-roadmap",
+      "url": "https://github.com/nilbuild/developer-roadmap",
+      "stars": 374684,
+      "language": "TypeScript",
+      "category": "learn",
+      "cn_title": "交互式开发者路线图",
+      "cn_desc": "roadmap.sh 源码，覆盖前端、后端、DevOps、AI Engineer、数据、安全等几十条职业路径，节点可点开看学习资源。",
+      "audience": "规划学习顺序、转行入行的开发者",
+      "deploy_hint": false
+    },
+    {
+      "rank": 10,
+      "name": "jwasham/coding-interview-university",
+      "url": "https://github.com/jwasham/coding-interview-university",
+      "stars": 366197,
+      "language": "列表",
+      "category": "learn",
+      "cn_title": "计算机自学与面试计划",
+      "cn_desc": "从数据结构算法、操作系统、网络到系统设计的完整 CS 自学路线，按阶段列出书目与练习。",
+      "audience": "系统补基础、准备技术求职的人",
+      "deploy_hint": false
+    }
+  ]
+}

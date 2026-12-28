@@ -1,0 +1,4 @@
+dist/
+*.bak
+.*.md
+.DS_Store
