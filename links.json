@@ -1,6 +1,6 @@
 {
   "note": "cloud_server 与 cloud_object 已接入阿里云云大使专属链接并启用；slot_urls 可给每个推广位单独绑定不同专属链接（留空则回退到 provider.url），构建时自动附加 utm_content=<slot> 做位级归因；tech_book 仍关闭。",
-  "site_url": "https://YOUR-SITE.pages.dev",
+  "site_url": "https://leeqc6.github.io/github-stars-zh-index",
   "utm": {
     "param": "utm_source",
     "medium": "referral",
