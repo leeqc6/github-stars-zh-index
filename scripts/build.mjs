@@ -53,6 +53,13 @@ if (new Set([...guides, ...moreGuides].map((g) => g.slug)).size !== guides.lengt
 const moreGuideBySlug = new Map(moreGuides.map((g) => [g.slug, g]));
 const allGuides = [...guides, ...moreGuides];
 const allGuideFiles = allGuides.map((g) => g.file);
+const rankGroups = [
+  { file: 'rank11-20.html', from: 11, to: 20, label: '11–20' },
+  { file: 'rank21-30.html', from: 21, to: 30, label: '21–30' }
+];
+const groupForRank = (rank) => rankGroups.find((x) => rank >= x.from && rank <= x.to) || null;
+const itemsInGroup = (g) => (more.items || []).filter((m) => m.rank >= g.from && m.rank <= g.to);
+const guidesInGroup = (g) => moreGuides.filter((x) => x.repo.rank >= g.from && x.repo.rank <= g.to);
 
 function adBox(placementKey, text) {
   const p = resolveProvider(links, placementKey);
@@ -321,7 +328,7 @@ ${changesHtml}
 <h2>中文上手指南（10 篇）</h2>
 <p>每张卡片都能点开对应的「中文上手 3 步」，包含准备条件、操作步骤与常见坑；看完再决定要不要去读英文原仓库。</p>
 <div class="guide-list">${guides.map((g) => `<a href="${esc(g.file)}"><strong>#${g.repo.rank} ${esc(g.repo.cn_title)}</strong><span class="meta">${esc(g.time)}</span></a>`).join('\n')}</div>
-${moreGuides.length ? `<p><a href="rank11-20.html">继续看星标 11–20 · 中文索引（${moreGuides.length} 个项目与上手指南） &rarr;</a></p>` : ''}
+${rankGroups.filter((g) => itemsInGroup(g).length).map((g) => `<p><a href="${g.file}">继续看星标 ${g.label} · 中文索引（${itemsInGroup(g).length} 个项目与上手指南） &rarr;</a></p>`).join('\n')}
 <h2>新手上手：先搞清楚要买什么</h2>
 <p>前十中有 8 个是学习资料与清单，不需要任何服务器；只有动手复刻项目或部署 OpenClaw 这类工具时才需要一台主机。下面这份指南按场景给出配置建议。</p>
 <p><a href="guide.html">阅读《新手第一次买云服务器：配置怎么选不踩坑》 &rarr;</a></p>
@@ -333,7 +340,7 @@ ${adBox('book_box', '需要入门书或开发设备？以下是相关技术图�
 <p><button id="clear-clicks" type="button">清空本机记录</button></p>
 </section>
 <footer>
-  <p>Star 反映关注度，不等于代码质量或工程难度；按实际软件项目排，Linux、React 等位于第 21 名之后。</p>
+  <p>Star 反映关注度，不等于代码质量或工程难度；榜单收录 Top 30，其中 Linux、React 等软件项目位于第 21 名之后。</p>
   ${disclosure}
   <p>所有第三方仓库版权归原作者所有，遵循各自开源协议。</p>
 </footer>
@@ -376,7 +383,10 @@ ${adBox('guide_page', '准备动手配置环境？可从下面进入新手常见
 
 function renderGuidePage(g) {
   const r = g.repo;
-  const siblings = allGuides.filter((x) => (x.repo.rank <= 10) === (r.rank <= 10));
+  const grp = groupForRank(r.rank);
+  const siblings = grp ? guidesInGroup(grp) : guides;
+  const backHref = grp ? grp.file : 'index.html';
+  const backLabel = grp ? `返回星标 ${grp.label} 索引` : '返回星标榜前十索引';
   const idx = siblings.indexOf(g);
   const prev = siblings[idx - 1];
   const next = siblings[idx + 1];
@@ -394,7 +404,7 @@ function renderGuidePage(g) {
     about: { '@type': 'SoftwareSourceCode', name: r.name, url: r.url }
   });
   const body = `
-<a class="nav" href="index.html">&larr; 返回星标榜索引</a>
+<a class="nav" href="${esc(backHref)}">&larr; ${esc(backLabel)}</a>
 <h1>${esc(g.title)}</h1>
 <p class="meta">对应项目 #${r.rank} <a href="${esc(r.url)}" rel="noopener" target="_blank">${esc(r.name)}</a> · ★ ${wan(r.stars)} · 预计耗时：${esc(g.time)} · 更新于 ${esc(data.snapshot)}</p>
 <p>${esc(g.lead)}</p>
@@ -418,37 +428,44 @@ ${adBox('resource_related', '动手练习时需要存放素材或部署静态页
   return page(g.title, g.lead, body, schema, '', '/' + g.file);
 }
 
-const moreSchema = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'GitHub 星标 11–20 中文索引',
-  itemListElement: (more.items || []).map((m) => ({
-    '@type': 'ListItem',
-    position: m.rank,
-    name: m.name,
-    url: m.url
-  }))
-});
-
-const moreBody = `
-<a class="nav" href="index.html">&larr; 返回星标榜前十索引</a>
-<h1>GitHub 星标 11–20 · 中文索引</h1>
-<p class="meta">数据快照 ${esc(more.snapshot || data.snapshot)} · 来源 <a href="https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md" rel="noopener" target="_blank">Github-Ranking</a> · 收录 ${(more.items || []).length} 项</p>
+function renderMorePage(grp, idx) {
+  const items = itemsInGroup(grp);
+  const gs = guidesInGroup(grp);
+  const prev = idx > 0 ? rankGroups[idx - 1] : null;
+  const next = rankGroups[idx + 1];
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `GitHub 星标 ${grp.label} 中文索引`,
+    itemListElement: items.map((m) => ({
+      '@type': 'ListItem',
+      position: m.rank,
+      name: m.name,
+      url: m.url
+    }))
+  });
+  const body = `
+<a class="nav" href="${prev ? prev.file : 'index.html'}">&larr; ${prev ? `返回星标 ${prev.label} 索引` : '返回星标榜前十索引'}</a>
+<h1>GitHub 星标 ${grp.label} · 中文索引</h1>
+<p class="meta">数据快照 ${esc(more.snapshot || data.snapshot)} · 来源 <a href="https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md" rel="noopener" target="_blank">Github-Ranking</a> · 收录 ${items.length} 项</p>
 <div class="bar">
   <input id="q" type="search" placeholder="搜索项目名、用途或适合人群…" aria-label="搜索项目">
   <button class="active" data-filter="all">全部</button>
   <button data-filter="learn">学习 / 清单</button>
   <button data-filter="tool">软件工具</button>
 </div>
-<div class="grid">${(more.items || []).map((m) => renderCard(m, moreGuideBySlug.get(m.slug))).join('\n')}</div>
-<h2>中文上手指南（${moreGuides.length} 篇）</h2>
-<div class="guide-list">${moreGuides.map((g) => `<a href="${esc(g.file)}"><strong>#${g.repo.rank} ${esc(g.repo.cn_title)}</strong><span class="meta">${esc(g.time)}</span></a>`).join('\n')}</div>
+<div class="grid">${items.map((m) => renderCard(m, moreGuideBySlug.get(m.slug))).join('\n')}</div>
+<h2>中文上手指南（${gs.length} 篇）</h2>
+<div class="guide-list">${gs.map((g) => `<a href="${esc(g.file)}"><strong>#${g.repo.rank} ${esc(g.repo.cn_title)}</strong><span class="meta">${esc(g.time)}</span></a>`).join('\n')}</div>
+<p>${next && itemsInGroup(next).length ? `<a href="${next.file}">继续看星标 ${next.label} · 中文索引（${itemsInGroup(next).length} 个项目与上手指南） &rarr;</a>` : `<a href="index.html">返回星标榜前十索引 &rarr;</a>`}</p>
 <footer>
-  <p>本页为星标 11–20 区间的中文精选；Star 反映关注度，不等于代码质量或工程难度。</p>
+  <p>本页为星标 ${grp.label} 区间的中文精选；Star 反映关注度，不等于代码质量或工程难度。</p>
   ${disclosure}
   <p>所有第三方仓库版权归原作者所有，遵循各自开源协议。</p>
 </footer>
 `;
+  return page(`GitHub 星标 ${grp.label} · 中文索引`, `GitHub 累计 Star 排行 ${grp.label} 名开源项目的中文解读、用途说明与新手上手指南。`, body, schema, indexScript, '/' + grp.file);
+}
 
 fs.mkdirSync(dist, { recursive: true });
 
@@ -481,13 +498,8 @@ fs.writeFileSync(path.join(dist, 'guide.html'), page(
   '按练手、部署 AI 助手、个人站点等场景给出云服务器配置建议与避坑要点。',
   guideBody, faqSchema, '', '/guide.html'
 ), 'utf8');
-if (moreGuides.length) {
-  fs.writeFileSync(path.join(dist, 'rank11-20.html'), page(
-    'GitHub 星标 11–20 · 中文索引',
-    'GitHub 累计 Star 排行 11–20 名开源项目的中文解读、用途说明与新手上手指南。',
-    moreBody, moreSchema, indexScript, '/rank11-20.html'
-  ), 'utf8');
-}
+const activeGroups = rankGroups.filter((g) => itemsInGroup(g).length);
+activeGroups.forEach((g, i) => fs.writeFileSync(path.join(dist, g.file), renderMorePage(g, i), 'utf8'));
 for (const g of allGuides) {
   fs.writeFileSync(path.join(dist, g.file), renderGuidePage(g), 'utf8');
 }
@@ -497,7 +509,7 @@ fs.writeFileSync(path.join(dist, 'slot-map.json'), JSON.stringify({
   slots: slotMap(links, allGuideFiles)
 }, null, 2), 'utf8');
 
-const urls = ['/', '/guide.html', ...(moreGuides.length ? ['/rank11-20.html'] : []), ...allGuideFiles.map((f) => '/' + f)];
+const urls = ['/', '/guide.html', ...activeGroups.map((g) => '/' + g.file), ...allGuideFiles.map((f) => '/' + f)];
 if (hasSiteUrl) {
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -515,7 +527,7 @@ Sitemap: ${esc(siteUrl)}/sitemap.xml
   }
 }
 
-console.log('Built dist/index.html, dist/guide.html' + (moreGuides.length ? ', dist/rank11-20.html' : '') + ', dist/guide-*.html (' + allGuides.length + '), dist/slot-map.json');
+console.log('Built dist/index.html, dist/guide.html' + (activeGroups.length ? ', ' + activeGroups.map((g) => g.file).join(', ') : '') + ', dist/guide-*.html (' + allGuides.length + '), dist/slot-map.json');
 console.log('Repos:', data.repos.length + (more.items || []).length, '| Guides:', allGuides.length, '| Total stars:', totalStars);
 console.log('CPS pipeline:', activeProviders.length ? 'LIVE (' + activeProviders.join(', ') + ')' : 'READY / dry-run (0 active)');
 console.log('SEO files:', hasSiteUrl ? `sitemap.xml (${urls.length} urls) + robots.txt` : 'set links.json site_url to enable sitemap/robots');
